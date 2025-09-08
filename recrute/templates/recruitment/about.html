@@ -1,15 +1,620 @@
-{% extends '../base.html' %}
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}À propos - Impact Jobs{% endblock %}
+
+{% block home_active %}{% endblock %}
+{% block jobs_active %}{% endblock %}
+{% block about_active %}active-link{% endblock %}
 
 {% block content %}
-<section class="max-w-4xl mx-auto px-6 py-12">
-  <h1 class="text-3xl font-bold text-gray-900 mb-6">À propos de nous</h1>
-  <div class="prose text-gray-700">
-    <p>Nous sommes une entreprise innovante spécialisée dans le digital, la tech et l’humain.</p>
-    <p>Notre culture repose sur la bienveillance, la transparence et l’entraide.</p>
-    <p>Rejoignez une équipe passionnée et en plein développement.</p>
+<!-- Bannière principale - Hero Section -->
+<section class="relative bg-gradient-to-r from-blue-600 to-green-800 text-white overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <div class="h-full w-full opacity-3">
+      <img 
+        src="{% static 'img/img4.jpeg' %}" 
+        alt="Équipe en réunion stratégique" 
+        class="w-full h-full object-cover"
+      >
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-blue-700 to-indigo-900 mix-blend-multiply"></div>
   </div>
-  <div class="mt-8">
-    <a href="{% url 'job_list' %}" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">Voir nos offres</a>
+  
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="inline-block px-3 py-1 text-sm font-semibold bg-blue-500/20 text-white rounded-full mb-4">
+        Rejoignez une entreprise innovante
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-6">
+        Nous transformons le recrutement avec passion et technologie
+      </h1>
+      <p class="text-xl text-blue-100 mb-8">
+        Depuis 2018, nous connectons les talents exceptionnels aux entreprises visionnaires grâce à une approche humaine et technologique innovante.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="{% url 'job_list' %}" class="bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-8 rounded-xl shadow-lg transition-all duration-300 transform hover:scale-105">
+          Découvrir nos offres
+        </a>
+        <a href="#process" class="bg-transparent border-2 border-white hover:bg-white/10 font-medium py-3 px-8 rounded-xl transition-all duration-300">
+          Notre processus
+        </a>
+      </div>
+    </div>
   </div>
 </section>
+
+<!-- Chiffres clés - Impact Jobs style -->
+<section class="py-12 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 py-8">
+      <div class="text-center p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow">
+        <div class="text-4xl font-bold text-blue-600 mb-2 counter" data-target="85">0</div>
+        <p class="text-gray-600">Temps moyen de recrutement réduit (%)</p>
+      </div>
+      <div class="text-center p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow">
+        <div class="text-4xl font-bold text-blue-600 mb-2 counter" data-target="92">0</div>
+        <p class="text-gray-600">Taux de satisfaction candidats</p>
+      </div>
+      <div class="text-center p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow">
+        <div class="text-4xl font-bold text-blue-600 mb-2 counter" data-target="250">0</div>
+        <p class="text-gray-600">Entreprises accompagnées</p>
+      </div>
+      <div class="text-center p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow">
+        <div class="text-4xl font-bold text-blue-600 mb-2 counter" data-target="1500">0</div>
+        <p class="text-gray-600">Candidats placés</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Notre histoire -->
+<section class="py-16 bg-gray-50" id="story">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-block px-3 py-1 text-sm font-semibold bg-blue-100 text-blue-800 rounded-full mb-4">
+          Notre histoire
+        </span>
+        <h2 class="text-3xl font-extrabold text-gray-900 mb-6">
+          Une vision claire pour transformer le recrutement
+        </h2>
+        <p class="text-lg text-gray-600 mb-6">
+          En 2018, nous avons constaté que le processus de recrutement traditionnel était inefficace pour les entreprises et frustrant pour les candidats. 
+        </p>
+        <p class="text-lg text-gray-600 mb-6">
+          C'est pourquoi nous avons créé une plateforme qui allie expertise humaine et technologie intelligente pour connecter les bons talents aux bonnes entreprises.
+        </p>
+        <p class="text-lg text-gray-600">
+          Aujourd'hui, nous accompagnons plus de 250 entreprises dans leur recherche de talents, avec un taux de satisfaction de 92%.
+        </p>
+      </div>
+      <div class="relative">
+        <div class="aspect-w-16 aspect-h-9 rounded-2xl overflow-hidden shadow-2xl">
+          <img 
+            src="{% static 'img/img3.jpeg' %}" 
+            alt="Équipe en réunion de brainstorming" 
+            class="w-full h-full object-cover"
+          >
+        </div>
+        <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl max-w-xs">
+          <div class="flex items-center mb-2">
+            <div class="flex text-yellow-400">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+            </div>
+          </div>
+          <p class="text-gray-700 font-medium">"ImpactJobs a révolutionné notre processus de recrutement"</p>
+          <p class="text-gray-500 text-sm mt-2">Marie Dubois, DRH chez TechInnov</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Notre processus - Style Impact Jobs -->
+<section class="py-16 bg-white" id="process">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-block px-3 py-1 text-sm font-semibold bg-blue-100 text-blue-800 rounded-full mb-4">
+        Notre approche
+      </span>
+      <h2 class="text-3xl font-extrabold text-gray-900 mb-4">
+        Un processus de recrutement optimisé par l'IA
+      </h2>
+      <p class="text-xl text-gray-600">
+        Nous combinons expertise humaine et intelligence artificielle pour vous proposer les meilleurs candidats
+      </p>
+    </div>
+    
+    <div class="relative">
+      <!-- Timeline line -->
+      <div class="hidden md:block absolute top-0 left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-blue-200"></div>
+      
+      <!-- Step 1 -->
+      <div class="mb-16 md:flex items-start">
+        <div class="md:w-5/12 md:pr-8 mb-6 md:mb-0">
+          <div class="bg-blue-600 text-white font-bold text-xl w-12 h-12 rounded-full flex items-center justify-center mb-4">
+            1
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Analyse approfondie</h3>
+          <p class="text-gray-600 mb-4">
+            Nous analysons votre besoin en recrutement en détail pour comprendre non seulement le poste à pourvoir, mais aussi votre culture d'entreprise et vos valeurs.
+          </p>
+          <ul class="space-y-2">
+            <li class="flex items-start">
+              <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Compréhension de votre culture d'entreprise</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Définition précise du profil recherché</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Identification des compétences clés</span>
+            </li>
+          </ul>
+        </div>
+        <div class="hidden md:block md:w-2/12 text-center">
+          <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="md:w-5/12 md:pl-8">
+          <img 
+            src="{% static 'img/img5.jpeg' %}" 
+            alt="Analyse des besoins en recrutement" 
+            class="rounded-xl shadow-lg w-full h-auto"
+          >
+        </div>
+      </div>
+      
+      <!-- Step 2 -->
+      <div class="mb-16 md:flex items-start flex-col md:flex-row">
+        <div class="md:hidden w-full text-center mb-4">
+          <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="md:w-5/12 md:order-2 md:pl-8 mb-6 md:mb-0">
+          <div class="bg-blue-600 text-white font-bold text-xl w-12 h-12 rounded-full flex items-center justify-center mb-4">
+            2
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Matching intelligent</h3>
+          <p class="text-gray-600 mb-4">
+            Notre algorithme d'IA analyse des milliers de profils pour identifier ceux qui correspondent le mieux à vos critères techniques et culturels.
+          </p>
+          <ul class="space-y-2">
+            <li class="flex items-start">
+              <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Analyse des compétences techniques</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Évaluation de la compatibilité culturelle</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Présélection des meilleurs profils</span>
+            </li>
+          </ul>
+        </div>
+        <div class="hidden md:block md:w-2/12 text-center">
+          <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M12 21v-1m-7.071-7.071l.707-.707M3 12h1M16.364 7.636l-.707-.707M12 12l2.121-2.121"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="md:w-5/12 md:order-1 md:pr-8">
+          <img 
+            src="{% static 'img/img6.jpeg' %}" 
+            alt="Matching intelligent avec IA" 
+            class="rounded-xl shadow-lg w-full h-auto"
+          >
+        </div>
+      </div>
+      
+      <!-- Step 3 -->
+      <div class="md:flex items-start">
+        <div class="md:w-5/12 md:pr-8 mb-6 md:mb-0">
+          <div class="bg-blue-600 text-white font-bold text-xl w-12 h-12 rounded-full flex items-center justify-center mb-4">
+            3
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Accompagnement personnalisé</h3>
+          <p class="text-gray-600 mb-4">
+            Nos consultants accompagnent les candidats présélectionnés tout au long du processus pour garantir la meilleure expérience possible.
+          </p>
+          <ul class="space-y-2">
+            <li class="flex items-start">
+              <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Préparation aux entretiens</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Retours constructifs</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Suivi post-recrutement</span>
+            </li>
+          </ul>
+        </div>
+        <div class="hidden md:block md:w-2/12 text-center">
+          <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="md:w-5/12 md:pl-8">
+          <img 
+            src="{% static 'img/img7.jpeg' %}" 
+            alt="Accompagnement personnalisé des candidats" 
+            class="rounded-xl shadow-lg w-full h-auto"
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Nos valeurs -->
+<section class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-block px-3 py-1 text-sm font-semibold bg-blue-100 text-blue-800 rounded-full mb-4">
+        Nos valeurs
+      </span>
+      <h2 class="text-3xl font-extrabold text-gray-900 mb-4">
+        Ce qui guide notre engagement quotidien
+      </h2>
+      <p class="text-xl text-gray-600">
+        Nos valeurs fondent notre culture d'entreprise et notre approche du recrutement
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Valeur 1 -->
+      <div class="bg-white p-8 rounded-2xl border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+        <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">Innovation</h3>
+        <p class="text-gray-600 mb-4">
+          Nous repoussons constamment les limites du recrutement grâce à une combinaison d'expertise humaine et de technologies de pointe.
+        </p>
+        <ul class="space-y-2">
+          <li class="flex items-start">
+            <svg class="h-5 w-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>IA pour un matching optimal</span>
+          </li>
+          <li class="flex items-start">
+            <svg class="h-5 w-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Plateforme intuitive et moderne</span>
+          </li>
+          <li class="flex items-start">
+            <svg class="h-5 w-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Veille technologique permanente</span>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Valeur 2 -->
+      <div class="bg-white p-8 rounded-2xl border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+        <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">Humanité</h3>
+        <p class="text-gray-600 mb-4">
+          Au-delà de la technologie, nous croyons en l'importance des relations humaines authentiques dans le processus de recrutement.
+        </p>
+        <ul class="space-y-2">
+          <li class="flex items-start">
+            <svg class="h-5 w-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Consultants dédiés à chaque recrutement</span>
+          </li>
+          <li class="flex items-start">
+            <svg class="h-5 w-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Accompagnement personnalisé des candidats</span>
+          </li>
+          <li class="flex items-start">
+            <svg class="h-5 w-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Respect des parcours individuels</span>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Valeur 3 -->
+      <div class="bg-white p-8 rounded-2xl border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+        <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">Transparence</h3>
+        <p class="text-gray-600 mb-4">
+          Nous croyons en une communication claire et honnête avec nos clients et les candidats tout au long du processus.
+        </p>
+        <ul class="space-y-2">
+          <li class="flex items-start">
+            <svg class="h-5 w-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Processus clair et structuré</span>
+          </li>
+          <li class="flex items-start">
+            <svg class="h-5 w-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Rétroactions constructives</span>
+          </li>
+          <li class="flex items-start">
+            <svg class="h-5 w-5 text-blue-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span>Explications détaillées des décisions</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Témoignages clients - Style Impact Jobs -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-block px-3 py-1 text-sm font-semibold bg-blue-100 text-blue-800 rounded-full mb-4">
+        Ils nous font confiance
+      </span>
+      <h2 class="text-3xl font-extrabold text-gray-900 mb-4">
+        Ce que disent nos clients
+      </h2>
+      <p class="text-xl text-gray-600">
+        Découvrez comment nous avons transformé leur processus de recrutement
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Témoignage 1 -->
+      <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 relative">
+        <div class="absolute -top-4 left-6 bg-white p-2 rounded-full shadow-md">
+          <img 
+            src="{% static 'img/img2.jpeg' %}" 
+            alt="Photo de client" 
+            class="w-12 h-12 rounded-full object-cover"
+          >
+        </div>
+        <div class="pt-6 mt-2">
+          <div class="flex text-yellow-400 mb-4">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+          </div>
+          <p class="text-gray-600 italic mb-6">
+            "Grâce à leur technologie de matching, nous avons réduit notre temps de recrutement de 65% tout en améliorant la qualité des embauches. Leur approche combinant IA et expertise humaine est vraiment révolutionnaire."
+          </p>
+          <div>
+            <h4 class="font-bold text-gray-900">Julien Martin</h4>
+            <p class="text-gray-500">Directeur des Ressources Humaines, TechInnov</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Témoignage 2 -->
+      <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 relative">
+        <div class="absolute -top-4 left-6 bg-white p-2 rounded-full shadow-md">
+          <img 
+            src="{% static 'img/img1.jpeg' %}" 
+            alt="Photo de client" 
+            class="w-12 h-12 rounded-full object-cover"
+          >
+        </div>
+        <div class="pt-6 mt-2">
+          <div class="flex text-yellow-400 mb-4">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+          </div>
+          <p class="text-gray-600 italic mb-6">
+            "L'interface utilisateur est tellement intuitive que nous avons pu commencer à utiliser la plateforme dès le premier jour sans formation. Le ROI est clair : moins de temps perdu, plus de bons candidats."
+          </p>
+          <div>
+            <h4 class="font-bold text-gray-900">Sarah Dubois</h4>
+            <p class="text-gray-500">Responsable Recrutement, InnovCorp</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Témoignage 3 -->
+      <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 relative">
+        <div class="absolute -top-4 left-6 bg-white p-2 rounded-full shadow-md">
+          <img 
+            src="{% static 'img/img4.jpeg' %}" 
+            alt="Photo de client" 
+            class="w-12 h-12 rounded-full object-cover"
+          >
+        </div>
+        <div class="pt-6 mt-2">
+          <div class="flex text-yellow-400 mb-4">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+          </div>
+          <p class="text-gray-600 italic mb-6">
+            "En tant que startup en croissance rapide, nous avions besoin d'une solution de recrutement efficace et rapide. ImpactJobs a permis à notre équipe de passer de 10 à 50 collaborateurs en 12 mois sans perdre en qualité."
+          </p>
+          <div>
+            <h4 class="font-bold text-gray-900">Thomas Lefevre</h4>
+            <p class="text-gray-500">CEO, StartupGrowth</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-12">
+      <a href="#" class="text-blue-600 font-medium hover:underline">
+        Voir plus de témoignages <span class="ml-1">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-16 bg-gradient-to-r from-green-600 to-indigo-700 text-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <span class="inline-block px-3 py-1 text-sm font-semibold bg-blue-500/20 text-white rounded-full mb-4">
+      Prêt à transformer votre recrutement ?
+    </span>
+    <h2 class="text-3xl md:text-4xl font-extrabold mb-6">
+      Rejoignez plus de 250 entreprises qui nous font confiance
+    </h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+      Découvrez comment notre plateforme peut vous aider à recruter plus rapidement et plus efficacement.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <a href="{% url 'job_list' %}" class="bg-white text-blue-600 hover:bg-gray-100 font-bold py-4 px-8 rounded-xl shadow-lg transition-all duration-300 transform hover:scale-105 text-lg">
+        Découvrir nos offres
+      </a>
+      <a href="#" class="bg-transparent border-2 border-white hover:bg-white/10 font-medium py-4 px-8 rounded-xl transition-all duration-300 text-lg">
+        Demander une démo
+      </a>
+    </div>
+    <p class="mt-6 text-blue-100 text-sm opacity-80">
+      Pas d'engagement - Démarrez votre essai gratuit de 14 jours
+    </p>
+  </div>
+</section>
+
+<!-- Script pour les compteurs animés -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    function animateCounter(element) {
+      const target = +element.getAttribute('data-target');
+      const duration = 2000; // 2 seconds
+      const start = 0;
+      const startTime = new Date().getTime();
+      
+      function updateCounter() {
+        const now = new Date().getTime();
+        const elapsedTime = now - startTime;
+        const progress = Math.min(elapsedTime / duration, 1);
+        
+        const currentValue = Math.floor(progress * target);
+        element.textContent = currentValue;
+        
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
+        } else {
+          element.textContent = target;
+        }
+      }
+      
+      requestAnimationFrame(updateCounter);
+    }
+    
+    // Observer pour déclencher l'animation quand les compteurs sont visibles
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    // Observer tous les compteurs
+    document.querySelectorAll('.counter').forEach(counter => {
+      observer.observe(counter);
+    });
+  });
+</script>
 {% endblock %}
